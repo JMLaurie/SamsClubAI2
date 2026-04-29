@@ -1,0 +1,7 @@
+{"ts": "2026-04-22T04:30:32.751240", "query": "Which items need an urgent order increase?", "elapsed_sec": 0.003, "llm_used": false, "error": ""}
+{"ts": "2026-04-22T04:30:48.432927", "query": "What action should I take for under-forecasted items?", "elapsed_sec": 0.0, "llm_used": false, "error": ""}
+{"ts": "2026-04-22T21:40:53.911682", "query": "Which items need an urgent order increase?", "elapsed_sec": 0.002, "llm_used": false, "error": ""}
+{"ts": "2026-04-22T21:41:07.390162", "query": "What caused the recent forecast spike?", "elapsed_sec": 0.0, "llm_used": false, "error": ""}
+{"ts": "2026-04-22T21:41:15.296569", "query": "Show me the worst forecast misses this week", "elapsed_sec": 0.0, "llm_used": false, "error": ""}
+{"ts": "2026-04-22T21:41:22.690974", "query": "why am i having a spike", "elapsed_sec": 0.0, "llm_used": false, "error": ""}
+{"ts": "2026-04-22T21:41:33.718600", "query": "Which items are consistently over-ordered?", "elapsed_sec": 0.0, "llm_used": false, "error": ""}

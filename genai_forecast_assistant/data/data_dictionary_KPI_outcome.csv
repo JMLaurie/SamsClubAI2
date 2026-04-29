@@ -1,0 +1,107 @@
+Column Name,Data Type,Category,Description,Example Value
+wanted_date,datetime,Identifier,The target date for the forecast/observation in ISO 8601 format (UTC),2024-12-27T00:00:00Z
+store_nbr,integer,Identifier,Unique store number identifying the retail location,4109
+dept_nbr,integer,Identifier,Department number within the store,37
+subclass_nbr,integer,Identifier,Subclass number within the department for product categorization,27
+scan_id,integer,Identifier,Unique item/SKU identifier (barcode scan ID),53061055
+item_desc,string,Identifier,Human-readable item description,SANDWICH CROISSANTS 12CT
+formatted_date,string,Identifier,Date formatted as MM/DD/YYYY for display purposes,12/27/24
+sum_scan_cnt,integer,Sales Metric,Total number of units sold (scan count) on the given date,36
+sales,float,Sales Metric,Total dollar sales revenue for the item on the given date,215.28
+fcst,float,Forecast,Standardized forecast value (0–1 scale) for demand on the given date,0.373
+min_pres,float,Inventory Metric,Standardized minimum presentation/on-shelf quantity (0–1 scale),0.4375
+absolute_diff,float,KPI,Absolute value of the difference between actual and forecast (standardized),2
+difference,float,KPI,"Signed difference between actual scan count and forecast; positive = over-forecast, negative = under-forecast",-2
+day_of_month,float,Date Feature,"Normalized day of the month (0–1 scale, e.g., day 26 of 30 ≈ 0.867)",0.867
+holiday_observed_different_day,binary (0/1),Calendar Flag,1 if the holiday is observed on a different day than its actual date,0
+is_holiday,binary (0/1),Calendar Flag,1 if the date is a federal/observed holiday,0
+is_weekend,binary (0/1),Calendar Flag,1 if the date falls on a Saturday or Sunday,0
+AugustSavingsWeek,binary (0/1),Promotional Flag,1 if the date falls within the August Savings Week promotional period,0
+DaylightSavingsTimeBegins,binary (0/1),Calendar Flag,1 if the date is the day Daylight Saving Time begins (spring forward),0
+DaylightSavingsTimeEnds,binary (0/1),Calendar Flag,1 if the date is the day Daylight Saving Time ends (fall back),0
+ClubsClosed,binary (0/1),Operational Flag,"1 if club/warehouse stores are closed on this date (e.g., certain holidays)",0
+NovemberSavingsWeek,binary (0/1),Promotional Flag,1 if the date falls within the November Savings Week promotional period,0
+MaySavingsWeek,binary (0/1),Promotional Flag,1 if the date falls within the May Savings Week promotional period,0
+DecSavingsWeek,binary (0/1),Promotional Flag,1 if the date falls within the December Savings Week promotional period,0
+LateNovSavingsWeek,binary (0/1),Promotional Flag,1 if the date falls within the Late November Savings Week promotional period,0
+SuperBowl_Exact,binary (0/1),Calendar Flag,1 if the date is the exact day of the Super Bowl,0
+week_before_holiday,binary (0/1),Calendar Flag,1 if the date falls within the 7-day window before a holiday,1
+week_after_holiday,binary (0/1),Calendar Flag,1 if the date falls within the 7-day window after a holiday,1
+day_before_holiday,binary (0/1),Calendar Flag,1 if the date is the day immediately before a holiday,0
+day_after_holiday,binary (0/1),Calendar Flag,1 if the date is the day immediately after a holiday,0
+sum_scan_cnt_from_day_before,float,Lag Feature,Standardized scan count (units sold) from the previous day,0.314
+fcst_from_day_before,float,Lag Feature,Standardized forecast value from the previous day,0.284
+sales_from_day_before,float,Lag Feature,Standardized sales revenue from the previous day,0.333
+min_pres_from_day_before,float,Lag Feature,Standardized minimum presentation quantity from the previous day,0.333
+difference_from_day_before,float,Lag Feature,Standardized forecast-vs-actual difference from the previous day,0.648
+avg_sum_scan_cnt_from_past_30_days,float,Rolling Average,Average standardized scan count over the past 30 days,0.655
+avg_sales_from_past_30_days,float,Rolling Average,Average standardized sales over the past 30 days,0.69
+avg_min_pres_from_past_30_days,float,Rolling Average,Average standardized minimum presentation over the past 30 days,0.748
+avg_fcst_from_past_30_days,float,Rolling Average,Average standardized forecast over the past 30 days,0.668
+avg_absolute_diff_from_past_30_days,float,Rolling Average,Average absolute forecast difference over the past 30 days,0.294
+avg_sum_scan_cnt_last_4_same_weekday,float,Seasonal Average,Average standardized scan count for the same weekday over the last 4 occurrences,0.486
+avg_sales_last_4_same_weekday,float,Seasonal Average,Average standardized sales for the same weekday over the last 4 occurrences,0.543
+avg_min_pres_last_4_same_weekday,float,Seasonal Average,Average standardized minimum presentation for the same weekday over the last 4 occurrences,0.703
+avg_fcst_last_4_same_weekday,float,Seasonal Average,Average standardized forecast for the same weekday over the last 4 occurrences,0.689
+avg_absolute_diff_last_4_same_weekday,float,Seasonal Average,Average absolute forecast difference for the same weekday over the last 4 occurrences,0.213
+ewma_sum_scan_cnt,float,EWMA Feature,"Exponentially weighted moving average of standardized scan count, giving more weight to recent days",0.604
+ewma_sales,float,EWMA Feature,Exponentially weighted moving average of standardized sales,0.651
+ewma_min_pres,float,EWMA Feature,Exponentially weighted moving average of standardized minimum presentation,0.737
+ewma_fcst,float,EWMA Feature,Exponentially weighted moving average of standardized forecast,0.794
+ewma_absolute_diff,float,EWMA Feature,Exponentially weighted moving average of absolute forecast difference,0.285
+anomaly_day_before,binary (0/1),Anomaly Flag,1 if the prior day was flagged as an anomaly,0
+count_anomalies_past_30_days,integer,Anomaly Feature,Count of anomaly days detected within the past 30-day rolling window,0
+weekday_Monday,binary (0/1),Weekday Flag,1 if the date is a Monday,0
+weekday_Saturday,binary (0/1),Weekday Flag,1 if the date is a Saturday,0
+weekday_Sunday,binary (0/1),Weekday Flag,1 if the date is a Sunday,0
+weekday_Thursday,binary (0/1),Weekday Flag,1 if the date is a Thursday,0
+weekday_Tuesday,binary (0/1),Weekday Flag,1 if the date is a Tuesday,0
+weekday_Wednesday,binary (0/1),Weekday Flag,1 if the date is a Wednesday,0
+month_name_August,binary (0/1),Month Flag,1 if the date falls in August,0
+month_name_December,binary (0/1),Month Flag,1 if the date falls in December,1
+month_name_February,binary (0/1),Month Flag,1 if the date falls in February,0
+month_name_January,binary (0/1),Month Flag,1 if the date falls in January,0
+month_name_July,binary (0/1),Month Flag,1 if the date falls in July,0
+month_name_June,binary (0/1),Month Flag,1 if the date falls in June,0
+month_name_March,binary (0/1),Month Flag,1 if the date falls in March,0
+month_name_May,binary (0/1),Month Flag,1 if the date falls in May,0
+month_name_November,binary (0/1),Month Flag,1 if the date falls in November,0
+month_name_October,binary (0/1),Month Flag,1 if the date falls in October,0
+month_name_September,binary (0/1),Month Flag,1 if the date falls in September,0
+holiday_Christmas Day,binary (0/1),Holiday Flag,1 if the date is Christmas Day,0
+holiday_Columbus Day,binary (0/1),Holiday Flag,1 if the date is Columbus Day,0
+holiday_Independence Day,binary (0/1),Holiday Flag,1 if the date is Independence Day (July 4th),0
+holiday_Juneteenth National Independence Day,binary (0/1),Holiday Flag,1 if the date is Juneteenth National Independence Day,0
+holiday_Labor Day,binary (0/1),Holiday Flag,1 if the date is Labor Day,0
+holiday_Martin Luther King Jr. Day,binary (0/1),Holiday Flag,1 if the date is Martin Luther King Jr. Day,0
+holiday_Memorial Day,binary (0/1),Holiday Flag,1 if the date is Memorial Day,0
+holiday_New Year's Day,binary (0/1),Holiday Flag,1 if the date is New Year's Day,0
+holiday_Thanksgiving Day,binary (0/1),Holiday Flag,1 if the date is Thanksgiving Day,0
+holiday_Veterans Day,binary (0/1),Holiday Flag,1 if the date is Veterans Day,0
+holiday_Washington's Birthday,binary (0/1),Holiday Flag,1 if the date is Washington's Birthday (Presidents' Day),0
+fcst_unstandardized,float,Forecast (Raw),"Original forecast value before standardization, in units (scan count)",38
+min_pres_unstandardized,float,Inventory Metric (Raw),"Original minimum presentation value before standardization, in units",21
+lower_bound,float,Forecast Bound,Lower bound of the prediction interval for the forecast,9.55
+upper_bound,float,Forecast Bound,Upper bound of the prediction interval for the forecast,69.05
+window_used,string,Model Config,"Rolling window size used for computing lag/rolling features (e.g., '30D' = 30 days)",30D
+target,binary (0/1),Model Target,"Ground truth label: 1 if actual sales exceeded forecast (over), 0 otherwise",0
+predicted,binary (0/1),Model Output,"Model's predicted label: 1 if predicted over-forecast, 0 otherwise",0
+explanations_struct_ai_safe,JSON string,Explainability,"Structured JSON array of top feature explanations for the prediction, including feature name, type, unusualness score, and interpretation",[{...}]
+explanations_summary_ai_safe,string,Explainability,Human-readable narrative summarizing why the observation deviates from typical training patterns,This observation differs from...
+naive_class,string,Model Output,"Classification result from the Naive model ('good', 'under', 'over', or null if not run)",good
+naive_fcst,float,Model Output,Forecast (units) produced by the Naive model,27
+naive_fcst_sales_lost,float,Model Output,Estimated sales lost (dollars) based on the Naive model forecast vs. actuals,11.96
+new_forecast,float,Forecast,Adjusted or recommended new forecast value in units after model intervention,27
+original_fcst_sales_lost,float,KPI,Estimated sales lost (dollars) based on the original forecast vs. actuals,131.56
+prophet_class,string,Model Output,"Classification result from the Facebook Prophet model ('good', 'under', 'over', or null)",good
+prophet_fcst,float,Model Output,Forecast (units) produced by the Prophet model,44
+prophet_fcst_sales_lost,float,Model Output,Estimated sales lost (dollars) based on the Prophet model forecast,113.62
+sales_per_unit,float,Sales Metric,Average selling price per unit (sales / scan_cnt),5.98
+selected_class,string,Model Selection,"Classification label from the selected/winning model ('good', 'under', 'over')",good
+selected_model,string,Model Selection,"Name of the model selected as best-performing for this row (e.g., 'Naive', 'Prophet', 'XGBoost', 'Original')",Naive
+selected_sales_lost,float,KPI,Estimated sales lost (dollars) using the selected model's forecast,11.96
+unstd_class,string,Model Output,Classification result using unstandardized forecast values,good
+within_bounds,binary (0/1),KPI,1 if actual sales fall within the lower and upper prediction bounds,1
+xgboost_class,string,Model Output,"Classification result from the XGBoost model ('good', 'under', 'over', or null)",over
+xgboost_fcst,float,Model Output,Forecast (units) produced by the XGBoost model,51
+xgboost_fcst_sales_lost,float,Model Output,Estimated sales lost (dollars) based on the XGBoost model forecast,155.48
